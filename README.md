@@ -84,17 +84,46 @@ under **AGENTS → Agent Tokens**.
 
 It prints `Waiting for a discovery from Keycase`. Leave it running, and stop it with Ctrl+C.
 
+## Your app's login
+
+If your app has a login, the agent needs a user to sign in with. You store that user in a
+Keycase **environment**, a named set of variables in your project, and pick the environment
+when you start a discovery. Skip this section if you only want to explore public pages.
+
+1. Open your project and click **ENVIRONMENTS** in the left menu.
+2. **Create an environment.** Type a name in **Environment Name**, for example
+   `Test - MyApp`, and press **Add** or Enter.
+3. Select the new environment and press **Add Variable** twice, to add these two variables:
+
+   | Key | Value | Sensitive |
+   |---|---|---|
+   | `username` | the login name or email of a test user of your app | no |
+   | `password` | that user's password | **yes**: the value is masked in Keycase |
+
+   The keys must be exactly `username` and `password` (capital letters don't matter).
+   Keycase refuses to start a discovery if one is missing or empty.
+
+Good to know:
+
+- **Use a test user, not your personal account.** With "Yes, it may create test data", the
+  agent adds items as this user.
+- **The AI never sees the values.** It only writes `{{username}}` and `{{password}}`; the agent
+  on your computer types the real values into your app's login form.
+- **The new keywords use them later too.** The "Log In" keyword that discovery creates gets
+  `{{username}}` and `{{password}}` as its example data, so it signs in with this environment
+  when you run it in a flow.
+- **Several apps or users?** Make an environment for each and pick the right one per discovery.
+
 ## Discover your app
 
-1. **Store your app's login in Keycase.** In your project, create an environment with two
-   variables, `username` and `password`, holding a test user of your app. The agent types them
-   into your app's login form, and the AI never sees them. If you only want public pages,
-   skip this step.
+1. If your app has a login, make sure its environment is ready (see
+   [Your app's login](#your-apps-login)).
 2. In your project, open **Keywords** and press **✨ Discover with AI**.
 3. Fill in the form:
    - **Agent:** the agent you started. Keycase tells you if it can't be used, and why.
    - **App URL:** where your app starts, for example `https://test.myapp.com`.
-   - **Login:** the environment from step 1, or *No login (public pages only)*.
+   - **Login:** the environment with `username` and `password`, or
+     *No login (public pages only)*.
    - **Is this a test environment?**
      - *No, only look:* it only reads, and fills no forms with data.
      - *Yes, it may create test data:* it may add items, all named "Discovery Test …".
@@ -146,6 +175,7 @@ Run the installer again. It installs the newest SDK and keeps your `.env` and `d
 | `Missing HTTP_URL, AGENT_TOKEN` | Fill in `.env` (install step 4). |
 | `HTTP_URL must end in /api` | Add `/api` to your Keycase address. |
 | The agent stops with a sign-in or token error | The token is mistyped, revoked or from another Keycase. Generate a new one (install step 3) and paste it into `.env` again. |
+| `environment "…" needs the variables username and password` | Add both variables to that environment (see [Your app's login](#your-apps-login)), or pick *No login*. |
 | You lost the token | It's shown only once. Generate a new one and revoke the old one under **AGENTS → Agent Tokens**. |
 | The agent doesn't show up in the Discover form | Is the agent running? Is `HTTP_URL` your Keycase? Does the token include this project? |
 | The form says the agent can't be used for discovery | Run the installer again. The agent needs the browser, and must be started with `start.sh` / `start.cmd`. |
