@@ -2,10 +2,8 @@
 # a Python environment in .venv, the Keycase SDK with discovery support, and the Chromium browser.
 #
 #   install.cmd                  # double-click, or run it in a terminal
-#   install.cmd -Sdk <path>      # a local SDK checkout or .whl file instead (for SDK development)
 #
 # Safe to run again: it updates what is there.
-param([string]$Sdk = "")
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
@@ -45,12 +43,11 @@ if (-not (Test-Path $venvPython)) { Run $pyExe ($pyArgs + @("-m", "venv", ".venv
 Run $venvPython @("-m", "pip", "install", "--quiet", "--upgrade", "pip")
 
 Say "3/4 Installing the Keycase SDK with discovery support"
-if ($Sdk -eq "") {
+try {
     Run $venvPython @("-m", "pip", "install", "--quiet", "--upgrade", "keycase-agent-sdk[discovery]>=0.2.0b7")
-} elseif (Test-Path $Sdk -PathType Container) {
-    Run $venvPython @("-m", "pip", "install", "--quiet", "--upgrade", "-e", "$Sdk[discovery]")
-} else {
-    Run $venvPython @("-m", "pip", "install", "--quiet", "--upgrade", "$Sdk[discovery]")
+} catch {
+    Write-Host "Could not download the Keycase SDK. Check your internet connection (or proxy) and run install.cmd again."
+    exit 1
 }
 Run $venvPython @("-c", "import keycase_agent; print('Keycase SDK', keycase_agent.__version__)")
 
@@ -65,7 +62,7 @@ if (-not (Test-Path ".env")) {
 
 Say "Done."
 if ($createdEnv) {
-    Write-Host "Next: open .env (for example: notepad .env) and fill in HTTP_URL and AGENT_TOKEN (see README.md, install step 3)."
+    Write-Host "Next: open .env (for example: notepad .env) and fill in HTTP_URL and AGENT_TOKEN (see README.md, install step 4)."
 } else {
     Write-Host ".env is already there; your settings were kept."
 }

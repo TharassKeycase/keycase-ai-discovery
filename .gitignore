@@ -2,9 +2,8 @@
 .env
 # made by the installer
 .venv/
-# generated code and runs: they describe your app
+# generated code: it describes your app
 discovered/
-runs/
 __pycache__/
 *.whl
 .DS_Store

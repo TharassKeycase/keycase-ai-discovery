@@ -43,9 +43,23 @@ else on your computer.
 |---|---|
 | `./install.sh` | double-click `install.cmd`, or run `install.cmd` in a terminal |
 
-**3. Connect it to Keycase.** In Keycase, go to **Agents → Agent Tokens** and create a token.
-Under "For which projects?", include the project you want keywords for. Copy the token (it
-starts with `agt_`). Open `.env` in a text editor and fill it in:
+**3. Create an agent token in Keycase.** The token lets this agent sign in to your Keycase
+organization. You need to be an admin; if you aren't, ask your admin for a token.
+
+1. Sign in to Keycase and click **AGENTS** in the left menu.
+2. Open the **Agent Tokens** tab and press **Generate Token**.
+3. **Token Name:** something you'll recognize later, such as `AI discovery on my laptop`.
+4. **For which projects?**
+   - **Selected projects:** tick the projects you want keywords for. The agent can only work
+     in these projects. This is the safest choice.
+   - **All projects:** the agent can work in every project of your organization.
+5. Press **Generate Token**.
+6. **Copy the token right away.** It starts with `agt_` and is shown only once. If you lose
+   it, generate a new one and revoke the old one in the same list.
+
+**4. Fill in your settings.** Open the file `.env` in this folder with any text editor. On
+Windows: `notepad .env`. On a Mac, files starting with a dot are hidden in Finder, so open it
+from your editor or with `open -e .env`. Then fill it in:
 
 ```ini
 HTTP_URL=https://keycase.example.com/api   # your Keycase address, ending in /api
@@ -54,10 +68,15 @@ AGENT_NAME=ai-discovery                    # how this agent shows up in Keycase
 HEADLESS=false                             # false: watch the browser explore
 ```
 
-Keep the token to yourself. `.env` stays on your computer and is never uploaded to GitHub
-(it is listed in `.gitignore`).
+For `HTTP_URL`, take the address you see in your browser when you use Keycase, keep only the
+start, and add `/api`. For example, `https://acme.keycase.app/projects/12` becomes
+`https://acme.keycase.app/api`.
 
-**4. Start the agent.**
+Keep the token to yourself, like a password. `.env` stays on your computer and is never
+uploaded to GitHub (it is listed in `.gitignore`). To stop a token from working, revoke it
+under **AGENTS → Agent Tokens**.
+
+**5. Start the agent.**
 
 | macOS / Linux | Windows |
 |---|---|
@@ -124,8 +143,10 @@ Run the installer again. It installs the newest SDK and keeps your `.env` and `d
 | Problem | What to do |
 |---|---|
 | `Python 3.10 or newer was not found` | Install Python from [python.org](https://www.python.org/downloads/). On Windows, tick "Add python.exe to PATH". Open a new terminal and run the installer again. |
-| `Missing HTTP_URL, AGENT_TOKEN` | Fill in `.env` (install step 3). |
+| `Missing HTTP_URL, AGENT_TOKEN` | Fill in `.env` (install step 4). |
 | `HTTP_URL must end in /api` | Add `/api` to your Keycase address. |
+| The agent stops with a sign-in or token error | The token is mistyped, revoked or from another Keycase. Generate a new one (install step 3) and paste it into `.env` again. |
+| You lost the token | It's shown only once. Generate a new one and revoke the old one under **AGENTS → Agent Tokens**. |
 | The agent doesn't show up in the Discover form | Is the agent running? Is `HTTP_URL` your Keycase? Does the token include this project? |
 | The form says the agent can't be used for discovery | Run the installer again. The agent needs the browser, and must be started with `start.sh` / `start.cmd`. |
 | On Linux the browser doesn't start | `sudo .venv/bin/python -m playwright install-deps chromium` |

@@ -41,7 +41,7 @@ missing = [name for name in ("HTTP_URL", "AGENT_TOKEN", "AGENT_NAME") if not os.
 if missing:
     sys.exit(
         f"Missing {', '.join(missing)}. Copy .env.example to .env and fill it in "
-        "(see README.md, install step 3)."
+        "(see README.md, install step 4)."
     )
 if not os.environ["HTTP_URL"].rstrip("/").endswith("/api"):
     sys.exit(f"HTTP_URL must end in /api, e.g. https://keycase.example.com/api (got {os.environ['HTTP_URL']}).")

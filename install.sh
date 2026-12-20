@@ -2,18 +2,13 @@
 # Installs everything for the Keycase AI discovery agent (macOS, Linux):
 # a Python environment in .venv, the Keycase SDK with discovery support, and the Chromium browser.
 #
-#   ./install.sh                 # the Keycase SDK from PyPI
-#   ./install.sh --sdk <path>    # a local SDK checkout or .whl file instead (for SDK development)
+#   ./install.sh
 #
 # Safe to run again: it updates what is there.
 set -euo pipefail
 cd "$(dirname "$0")"
 
 SDK_SPEC="keycase-agent-sdk[discovery]>=0.2.0b7"
-if [ "${1:-}" = "--sdk" ]; then
-  SDK_PATH="${2:?--sdk needs a path to the SDK folder or a .whl file}"
-  if [ -d "$SDK_PATH" ]; then SDK_SPEC="-e ${SDK_PATH}[discovery]"; else SDK_SPEC="${SDK_PATH}[discovery]"; fi
-fi
 
 say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 
@@ -43,8 +38,10 @@ fi
 .venv/bin/python -m pip install --quiet --upgrade pip
 
 say "3/4 Installing the Keycase SDK with discovery support"
-# shellcheck disable=SC2086 # SDK_SPEC may hold "-e <path>"
-.venv/bin/python -m pip install --quiet --upgrade $SDK_SPEC
+if ! .venv/bin/python -m pip install --quiet --upgrade "$SDK_SPEC"; then
+  echo "Could not download the Keycase SDK. Check your internet connection (or proxy) and run ./install.sh again."
+  exit 1
+fi
 .venv/bin/python -c 'import keycase_agent; print("Keycase SDK", keycase_agent.__version__)'
 
 say "4/4 Installing the Chromium browser for Playwright"
@@ -65,7 +62,7 @@ fi
 
 say "Done."
 if [ "${CREATED_ENV:-}" = "1" ]; then
-  echo "Next: open .env and fill in HTTP_URL and AGENT_TOKEN (see README.md, install step 3)."
+  echo "Next: open .env and fill in HTTP_URL and AGENT_TOKEN (see README.md, install step 4)."
 else
   echo ".env is already there; your settings were kept."
 fi
