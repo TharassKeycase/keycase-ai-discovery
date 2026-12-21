@@ -44,7 +44,7 @@ Run $venvPython @("-m", "pip", "install", "--quiet", "--upgrade", "pip")
 
 Say "3/4 Installing the Keycase SDK with discovery support"
 try {
-    Run $venvPython @("-m", "pip", "install", "--quiet", "--upgrade", "keycase-agent-sdk[discovery]>=0.2.0b7")
+    Run $venvPython @("-m", "pip", "install", "--quiet", "--upgrade", "keycase-agent-sdk[discovery]>=0.2.0b8")
 } catch {
     Write-Host "Could not download the Keycase SDK. Check your internet connection (or proxy) and run install.cmd again."
     exit 1

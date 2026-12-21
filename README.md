@@ -162,6 +162,10 @@ read it and change it:
   you can read every file in `discovered/`.
 - **"Yes, it may create test data" leaves test items in your app.** They are named
   "Discovery Test …", so you can find and remove them.
+- **What goes to the AI.** The pages the agent visits, as text, with e-mail addresses and
+  phone numbers masked. Your login values never: the agent types them itself. When a page does
+  not change as expected, a screenshot of it goes along too. To turn screenshots off, add
+  `KEYCASE_DISCOVERY_SCREENSHOTS=0` to `.env`. Use a test environment with made-up data.
 
 ## Update
 

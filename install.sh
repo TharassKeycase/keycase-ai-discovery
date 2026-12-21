@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-SDK_SPEC="keycase-agent-sdk[discovery]>=0.2.0b7"
+SDK_SPEC="keycase-agent-sdk[discovery]>=0.2.0b8"
 
 say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 
